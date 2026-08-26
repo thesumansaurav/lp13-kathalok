@@ -85,6 +85,14 @@ function App() {
     };
   }, []);
 
+  // Auto-submit when mobile is 10 digits
+  useEffect(() => {
+    if (mobile.length === 10) {
+      const btn = document.getElementById('continueBtn');
+      if (btn) btn.click();
+    }
+  }, [mobile]);
+
   const startCountdown = () => {
     setCountdown(60);
     countdownRef.current = setInterval(() => {
@@ -164,7 +172,7 @@ function App() {
     try {
       // ── STEP 1: Create subscription ─────────────────────────────────
       const payload: Record<string, string> = {
-        lp_id: '14',
+        lp_id: '13',
         mobile_number: mobile,
         cashfree_plan_id: planId,
       };
